@@ -2,27 +2,27 @@
 
 # Wan for Dify
 
-Generate a short video and retrieve its completed file.
+Generate Wan videos from text or images and retrieve the finished video.
 
-[Read in Simplified Chinese](README_zh_Hans.md) · [API and pricing](https://platform.acedata.cloud/models?utm_source=github&utm_medium=referral&utm_campaign=evergreen)
+[Simplified Chinese](README_zh_Hans.md) · [Service and pricing](https://platform.acedata.cloud/services/f35a16da-726b-425f-96ba-bec7436cfc23?utm_source=github&utm_medium=referral&utm_campaign=evergreen) · [Download workflow](https://raw.githubusercontent.com/AceDataCloud/WanDify/main/docs/quickstart.dify.yml)
 
 ## 1. Install
 
-Open [Wan](https://marketplace.dify.ai/plugin/acedatacloud/wan) in Dify Marketplace, choose **Install**, and select your workspace. In Dify, open **Integrations → Tools → Tool Plugin → Wan**.
+Install [Wan](https://marketplace.dify.ai/plugin/acedatacloud/wan) from Dify Marketplace. For a local install, download the `.difypkg` from [GitHub Releases](https://github.com/AceDataCloud/WanDify/releases/latest) and choose **Plugins → Install Plugins → Local Package** if your workspace supports local packages.
 
-If your Dify server cannot open Marketplace, ask its administrator to enable outbound access and plugin installation. The plugin needs HTTPS to `api.acedata.cloud`.
+The plugin needs outbound HTTPS access to `api.acedata.cloud`.
 
 ![Installed plugin in Dify](https://raw.githubusercontent.com/AceDataCloud/WanDify/04bcfeea981b4f5b4a3178d0119f94383c98b2fc/_assets/tutorial/01-installed.png)
 
 ## 2. Get an API key with the correct access
 
 1. Sign in at [Ace Data Cloud → Applications](https://platform.acedata.cloud/console/applications?utm_source=github&utm_medium=referral&utm_campaign=evergreen).
-2. Find **General application**. Its API key can access multiple services your account is entitled to use. A service-specific key is limited to that service. For this tutorial, check **Wan** access and current pricing/balance before generating.
-3. If the **General application** card shows no key, select **Create API Key** first. Then click the copy icon marked **1** below to reuse the selected key. To create a separate Dify key, click **Manage Keys** marked **2**, then **Create**.
+2. Find **General Application**. If it is missing, choose **Initialize General Application**. Its API key can access multiple services your account is entitled to use. A service-specific key is limited to that service. Before the first run, check **Wan** access and current pricing and balance.
+3. If the **General Application** card shows no key, select **Create API Key** first. Then click the copy icon marked **1** below to reuse the selected key. To create a separate Dify key, click **Manage Keys** marked **2**, then **Create**.
 
 ![Copy an existing API key or open Manage Keys](https://raw.githubusercontent.com/AceDataCloud/WanDify/04bcfeea981b4f5b4a3178d0119f94383c98b2fc/_assets/tutorial/get-api-key-en.png)
 
-4. For a separate key created through **Manage Keys**, give it a name, such as `Dify tutorial`. Set expiration and usage/API restrictions only as needed, then click **Create**. Return to the key list or application card and copy the key. If **Allowed APIs** is enabled, include both the generation and task-query APIs used here: `/wan/tasks`, `/wan/videos`.
+4. For a separate key created through **Manage Keys**, give it a name, such as `Dify`. Set expiration and usage/API restrictions only as needed, then click **Create**. Return to the key list or application card and copy the key. If **Allowed APIs** is enabled, include both the generation and task-query APIs used here: `/wan/tasks`, `/wan/videos`.
 
 ![Create an optional separate key](https://raw.githubusercontent.com/AceDataCloud/WanDify/04bcfeea981b4f5b4a3178d0119f94383c98b2fc/_assets/tutorial/create-api-key-en.png)
 
@@ -52,6 +52,7 @@ Select **Wan 3 Generate** and set these fields. Leave unmentioned optional field
 | Dify field | First-run value |
 |---|---|
 | Model (`model`) | `wan3.0-video` |
+| Action (`action`) | `text2video` |
 | Duration (`duration`) | `5` |
 | Resolution (`resolution`) | `720P` |
 | Ratio (`ratio`) | `16:9` |
@@ -110,7 +111,7 @@ Actual run example; your task ID and media URL will differ.
 | What you see | What to do |
 |---|---|
 | Authorization fails / 401 or 403 | Copy the full API token, remove `Bearer `, check service access, balance, expiration and Allowed APIs. |
-| Invalid parameter / 400 | Copy the exact example model, action, resolution and JSON shape. Do not combine unrelated action fields. |
+| Invalid parameter / 400 | Use Wan 3 Generate with text2video and a model, resolution and duration supported in that mode. |
 | `pending` or an empty media list | Query the same task ID again. Never regenerate just to poll. |
 | HTTP 429 | Wait, reduce concurrency and check service limits; do not enable automatic paid retries. |
 | Timeout / 5xx / failed task | Inspect the original task or request history before resubmitting. Contact support with task/trace ID, never your key. |
