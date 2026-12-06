@@ -8,7 +8,13 @@ Generate Wan videos from text or images and retrieve the finished video.
 
 ## 1. Install
 
-Install [Wan](https://marketplace.dify.ai/plugin/acedatacloud/wan) from Dify Marketplace. For a local install, download the `.difypkg` from [GitHub Releases](https://github.com/AceDataCloud/WanDify/releases/latest) and choose **Plugins → Install Plugins → Local Package** if your workspace supports local packages.
+### Install from Dify Marketplace
+
+Open [Wan](https://marketplace.dify.ai/plugin/acedatacloud/wan) in Dify Marketplace, select **Install**, and choose your workspace.
+
+### Install a local package
+
+If your workspace allows local packages, download the `.difypkg` from [GitHub Releases](https://github.com/AceDataCloud/WanDify/releases/latest). In Dify, choose **Plugins → Install Plugins → Local Package** and upload the file.
 
 The plugin needs outbound HTTPS access to `api.acedata.cloud`.
 
