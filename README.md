@@ -126,3 +126,7 @@ Actual run example; your task ID and media URL will differ.
 The free plugin sends your chosen inputs and token to `api.acedata.cloud`; API calls follow current service pricing. Keys stay in Dify credential storage. See [Privacy](https://github.com/AceDataCloud/WanDify/blob/main/PRIVACY.md). Only submit content you have permission to process.
 
 [Source](https://github.com/AceDataCloud/WanDify) · [Report a problem](https://github.com/AceDataCloud/WanDify/issues) · dev@acedata.cloud · [Advanced capabilities](https://github.com/AceDataCloud/WanDify/blob/main/CAPABILITIES.md). Development and test evidence live in the source repository, separate from this first-run guide.
+
+## HappyWan Standard
+
+Select `happywan` and supply text, first/last frames or reference media. Output can be 2–45 seconds or automatic. For editing or extension supply a reference video and `reference_task_type`; use `output_format` for MOV or `return_last_frame` for the final still. Retrieve the original task ID to get the video.

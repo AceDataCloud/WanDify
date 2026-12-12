@@ -110,11 +110,11 @@ parameters:
     zh_Hans: 时长
   human_description:
     en_US: Duration. Wan 2.6 supports 5, 10, or 15 seconds; wan3.0-video supports
-      integer 2–30 seconds or -1 smart duration. Final billing uses actual output
+      integer 2–30 seconds (HappyWan supports 2–45) or -1 smart duration. Final billing uses actual output
       seconds plus reference-video input seconds.
-    zh_Hans: 生成时长。Wan 2.6 支持 5、10、15 秒；wan3.0-video 支持 2–30 秒整数或 -1 智能时长。最终按真实输出秒数，参考视频再加输入秒数结算。
+    zh_Hans: 生成时长。Wan 2.6 支持 5、10、15 秒；wan3.0-video 支持 2–30 秒（HappyWan 为 2–45 秒）或 -1 智能时长。最终按真实输出秒数，参考视频再加输入秒数结算。
   llm_description: Duration. Wan 2.6 supports 5, 10, or 15 seconds; wan3.0-video supports
-    integer 2–30 seconds or -1 smart duration. Final billing uses actual output seconds
+    integer 2–30 seconds (HappyWan supports 2–45) or -1 smart duration. Final billing uses actual output seconds
     plus reference-video input seconds.
   default: 5
 - name: prompt
@@ -209,6 +209,10 @@ parameters:
     label:
       en_US: wan3.0-video
       zh_Hans: wan3.0-video
+  - value: happywan
+    label:
+      en_US: HappyWan Standard
+      zh_Hans: HappyWan 标准版
 - name: callback_url
   type: string
   required: false
@@ -283,6 +287,10 @@ parameters:
     label:
       en_US: '9:16'
       zh_Hans: '9:16'
+  - value: '21:9'
+    label:
+      en_US: '21:9'
+      zh_Hans: '21:9'
 - name: seed
   type: number
   required: false
@@ -307,6 +315,65 @@ parameters:
     en_US: Whether Wan 3 adds a watermark.
     zh_Hans: Wan 3 是否添加水印。
   llm_description: Whether Wan 3 adds a watermark.
+- name: reference_task_type
+  type: select
+  required: false
+  form: llm
+  label:
+    en_US: HappyWan task type
+    zh_Hans: HappyWan 任务类型
+  human_description:
+    en_US: HappyWan task type
+    zh_Hans: HappyWan 任务类型
+  llm_description: HappyWan task type
+  options:
+  - value: auto
+    label:
+      en_US: auto
+      zh_Hans: auto
+  - value: reference
+    label:
+      en_US: reference
+      zh_Hans: reference
+  - value: edit
+    label:
+      en_US: edit
+      zh_Hans: edit
+  - value: extend
+    label:
+      en_US: extend
+      zh_Hans: extend
+- name: output_format
+  type: select
+  required: false
+  form: llm
+  label:
+    en_US: HappyWan output format
+    zh_Hans: HappyWan 视频格式
+  human_description:
+    en_US: HappyWan output format
+    zh_Hans: HappyWan 视频格式
+  llm_description: HappyWan output format
+  options:
+  - value: mp4
+    label:
+      en_US: mp4
+      zh_Hans: mp4
+  - value: mov
+    label:
+      en_US: mov
+      zh_Hans: mov
+- name: return_last_frame
+  type: boolean
+  required: false
+  form: llm
+  label:
+    en_US: Return the HappyWan last frame
+    zh_Hans: 返回 HappyWan 末帧
+  human_description:
+    en_US: Return the HappyWan last frame
+    zh_Hans: 返回 HappyWan 末帧
+  llm_description: Return the HappyWan last frame
 output_schema:
   type: object
   properties:
