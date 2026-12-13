@@ -213,6 +213,14 @@ parameters:
     label:
       en_US: HappyWan Standard
       zh_Hans: HappyWan 标准版
+  - value: happywan-prime
+    label:
+      en_US: HappyWan Prime
+      zh_Hans: HappyWan Prime
+  - value: wan3.0-video-prime
+    label:
+      en_US: Wan 3 Prime
+      zh_Hans: Wan 3 Prime
 - name: callback_url
   type: string
   required: false

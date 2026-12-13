@@ -130,3 +130,5 @@ The free plugin sends your chosen inputs and token to `api.acedata.cloud`; API c
 ## HappyWan Standard
 
 Select `happywan` and supply text, first/last frames or reference media. Output can be 2–45 seconds or automatic. For editing or extension supply a reference video and `reference_task_type`; use `output_format` for MOV or `return_last_frame` for the final still. Retrieve the original task ID to get the video.
+
+Choose `happywan-prime` for accelerated HappyWan (up to 45 seconds) or `wan3.0-video-prime` for accelerated Wan 3 (up to 30 seconds). Both use the existing Wan task lookup.
